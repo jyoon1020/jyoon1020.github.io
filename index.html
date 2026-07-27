@@ -171,7 +171,7 @@
   .project-points b{color:var(--ink); font-size:.9rem}
   .project-points span{color:var(--muted); font-size:.9rem; line-height:1.55}
   .skill-points li{grid-template-columns:64px minmax(0,1fr)}
-  @media (max-width:430px){.project-points li{grid-template-columns:72px; gap:3px}}
+  @media (max-width:430px){.project-points li{grid-template-columns:1fr; gap:3px}}
   .mini .chips{margin-top:12px}
   .mini .role{margin-top:13px; padding-top:12px; border-top:1px dashed var(--line-strong); font-family:var(--font-mono); font-size:.76rem; letter-spacing:.01em; color:var(--muted)}
   .mini .role span{color:var(--faint); text-transform:uppercase; letter-spacing:.1em; margin-right:7px}
@@ -242,8 +242,8 @@
         <span class="tag">Python · 컴퓨터비전</span>
       </div>
       <h1 class="name">임지윤<span class="en">Jiyun Lim · Portfolio</span></h1>
-      <p class="thesis">물리 실험, 회로 설계, 소프트웨어 개발을 해왔습니다.</p>
-      <p class="lede">실험 설계와 데이터 분석, 로봇 하드웨어, 소프트웨어 개발 프로젝트를 수행했습니다. 현재 서울대 솔라카 팀 전기팀에서 BQ76972 기반 저전압 BMS 회로와 PCB를 설계하고 있습니다.</p>
+      <p class="thesis">물리 실험에서 회로·PCB 설계, 소프트웨어 개발까지</p>
+      <p class="lede">실험 설계·데이터 분석, 로봇 하드웨어, 소프트웨어 개발 경험. 현재 서울대 솔라카 전기팀에서 BQ76972 기반 저전압 BMS 회로·PCB 설계 담당.</p>
       <div class="cta">
         <a class="btn primary" href="#work">프로젝트 보기</a>
         <a class="btn" href="#contact">Contact</a>
@@ -309,11 +309,11 @@
             </a>
             <figcaption>KiCad · BQ76972 기반 저전압 BMS PCB 설계</figcaption>
           </figure>
-          <p class="lead">서울대 솔라카 팀 전기팀에서 2027 BWSC 출전을 준비하고 있습니다. 현재 BQ76972 기반 저전압 BMS 회로와 PCB를 설계 중이며, 계기판 펌웨어와 등화 규정 검토에도 참여했습니다.</p>
+          <p class="lead">서울대 솔라카 전기팀의 2027 BWSC 출전 차량 전기설계 프로젝트. BQ76972 기반 저전압 BMS 회로·PCB를 중심으로 계기판 펌웨어와 등화 규정 검토에도 참여.</p>
           <ul class="did">
-            <li><b>저전압 BMS</b><span>KiCad로 BQ76972 기반 회로와 PCB를 설계하고 있습니다. 컨택터 드라이버와 CAN 절연 회로도 포함했습니다.</span></li>
-            <li><b>STM32 펌웨어</b><span>기존 계기판 펌웨어를 빌드하고 보드에 올리면서 STM32CubeIDE와 CAN 통신 구조를 익혔습니다.</span></li>
-            <li><b>등화장치</b><span>UNECE R148/R48의 광도 기준을 정리하고 자작 라이트에 사용할 부품 후보를 검토했습니다.</span></li>
+            <li><b>저전압 BMS</b><span>KiCad 회로·PCB 설계 · 컨택터 드라이버 · CAN 절연 회로</span></li>
+            <li><b>STM32 펌웨어</b><span>기존 계기판 펌웨어 빌드·보드 업로드 · STM32CubeIDE 및 CAN 통신 구조 파악</span></li>
+            <li><b>등화장치</b><span>UNECE R148/R48 광도 기준 정리 · 자작 라이트 부품 후보 검토</span></li>
           </ul>
           <div class="chips"><span class="chip">KiCad</span><span class="chip">BQ76972 BMS</span><span class="chip">STM32 · CubeIDE</span><span class="chip">CAN</span><span class="chip">UNECE R148</span></div>
           <div class="meta">
@@ -334,10 +334,10 @@
             </a>
             <figcaption>YOLO 비전 · 수거 대상 인식 및 파지 정렬</figcaption>
           </figure>
-          <p class="lead">카메라로 3D 프린트 물체를 찾아 집은 뒤 지정 위치로 돌아와 내려놓는 6륜 로봇입니다. 팀에서 로봇 플랫폼과 동작 방식을 정하고 전원·센서·모터 배선을 설계했습니다.</p>
+          <p class="lead">카메라 기반 대상 인식·파지와 지정 위치 배출을 수행하는 6륜 로봇. 플랫폼 구성, 기구 동작, 전원·센서·모터 배선 설계 담당.</p>
           <ul class="did">
-            <li><b>하드웨어 구상</b><span>3분 안에 인식·접근·파지·배출을 마칠 수 있도록 플랫폼과 기구 동작을 정했습니다.</span></li>
-            <li><b>배선 설계</b><span>전원, 센서, 모터의 연결 관계를 정리해 배선도를 작성했습니다.</span></li>
+            <li><b>하드웨어 구상</b><span>3분 제한 내 인식·접근·파지·배출을 고려한 플랫폼 및 기구 동작 구성</span></li>
+            <li><b>배선 설계</b><span>전원·센서·모터 연결 관계 정의 및 배선도 작성</span></li>
           </ul>
           <div class="chips"><span class="chip">하드웨어 구상</span><span class="chip">배선·회로도</span><span class="chip">6륜 구동</span><span class="chip">YOLO·Jetson</span></div>
           <div class="meta"><span class="m"><span>역할</span>로봇 선정 · 하드웨어 구조 · 배선 설계</span></div>
@@ -356,9 +356,9 @@
             </a>
             <figcaption>BlahBlah · 스트림 연결과 실시간 음성 인식 인터페이스</figcaption>
           </figure>
-          <p class="lead">시청자가 적은 방송에서도 채팅이 이어지도록, 스트리머의 말을 인식해 관련 채팅을 생성하는 서비스입니다. 3인 팀으로 개발했고 저는 STT 부분을 맡았습니다.</p>
+          <p class="lead">스트리머 음성을 인식해 맥락에 맞는 채팅을 생성하는 소규모 방송용 서비스. 3인 팀에서 STT 개선 담당.</p>
           <ul class="did">
-            <li><b>음성 인식</b><span>방송 음성의 STT 결과를 확인하며 인식 정확도를 높이는 작업을 맡았습니다.</span></li>
+            <li><b>음성 인식</b><span>방송 음성 STT 결과 검토 · 인식 오류 분석 및 정확도 개선</span></li>
           </ul>
           <div class="chips"><span class="chip">STT</span><span class="chip">음성인식</span><span class="chip">RAG</span><span class="chip">웹 서비스</span></div>
           <div class="meta"><span class="m"><span>역할</span>STT 개선</span></div>
@@ -377,10 +377,10 @@
             </a>
             <figcaption>읽기 위치 하이라이트 · Bionic Reading</figcaption>
           </figure>
-          <p class="lead">웹캠으로 시선을 추적해 사용자가 읽고 있는 위치를 화면에 표시하는 프로그램입니다. ADHD·난독증이 있거나 새 언어를 배우는 사용자의 읽기를 돕는 것을 목표로 했습니다.</p>
+          <p class="lead">웹캠 시선 추적으로 읽는 위치를 표시하는 학습 보조 프로그램. ADHD·난독증 및 외국어 학습자의 읽기 지원을 목표로 설계.</p>
           <ul class="did">
-            <li><b>화면 기능</b><span>텍스트 표시와 페이지 넘김, Bionic Reading, 읽은 위치 하이라이트를 구현했습니다.</span></li>
-            <li><b>코드 통합</b><span>세 명이 작성한 코드를 합치고 실행 중 발생한 오류를 수정했습니다.</span></li>
+            <li><b>화면 기능</b><span>텍스트 표시 · 페이지 넘김 · Bionic Reading · 읽은 위치 하이라이트</span></li>
+            <li><b>코드 통합</b><span>3인 팀 코드 통합 · 실행 오류 수정 및 디버깅</span></li>
           </ul>
           <div class="chips"><span class="chip">Python</span><span class="chip">GUI</span><span class="chip">Bionic Reading</span><span class="chip">아이트래킹</span></div>
           <div class="meta"><span class="m"><span>역할</span>기능 구현 · 코드 통합 · 디버깅</span></div>
@@ -423,7 +423,7 @@
               <figcaption>설탕 용액의 광활성 · 편광에 따른 색 변화</figcaption>
             </figure>
           </div>
-          <p class="lead">3년간 네 건의 실험 물리 연구를 수행했습니다. 실험 장치를 구성하고 데이터를 측정·분석했습니다.</p>
+          <p class="lead">2021–2024 실험 물리 연구 4건. 실험 장치 구성부터 측정·데이터 분석까지 수행.</p>
           <div class="studies">
             <span>막 진동 시 음파의 수평 방향 탄성 의존성</span>
             <span>고리의 수평 탄성이 막 진동에 미치는 영향</span>
@@ -565,7 +565,7 @@
         </div>
       </div>
       <p class="langs"><span class="lk">언어</span>중국어 기초 회화</p>
-      <p class="skill-note">프로젝트에 따라 <b>실험, 하드웨어, 소프트웨어</b>를 오가며 필요한 부분을 직접 맡아왔습니다.</p>
+      <p class="skill-note"><b>실험·하드웨어·소프트웨어</b>를 연결해 프로젝트에 필요한 작업을 직접 수행</p>
     </div>
   </section>
 
@@ -574,10 +574,10 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="label">관심 분야</span>
-        <h2>더 해보고 싶은 것</h2>
+        <h2>관심 분야와 방향</h2>
       </div>
       <div class="interest-card">
-        <p>최근 BMS 회로를 설계하면서 회로가 부품 배치와 배선을 거쳐 실제 보드로 완성되는 과정에 흥미를 느꼈습니다. 앞으로 <b>PCB 설계</b> 경험을 더 쌓고 싶습니다.</p>
+        <p>현재 관심의 중심은 <b>PCB 설계</b>. BMS 작업을 계기로 부품 선정부터 배치·배선, 보드 검증까지 전체 과정으로 관심 범위를 확장.</p>
         <ul class="project-points">
           <li><b>관심</b><span>PCB 설계 · 전원/BMS 회로</span></li>
           <li><b>확장</b><span>부품 선정 · 배치/배선 · 보드 검증</span></li>
@@ -593,14 +593,14 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="label">현재</span>
-        <h2>지금 하는 일</h2>
+        <h2>현재 진행 중</h2>
       </div>
       <div class="now">
-        <p>현재 서울대 <b>솔라카 팀 전기팀</b>에서 2027 BWSC 출전을 준비하고 있습니다. BQ76972를 사용한 저전압 BMS 회로와 PCB를 설계 중입니다.</p>
+        <p>서울대 <b>솔라카 전기팀</b> · 2027 BWSC 출전 차량 전기설계. BQ76972 기반 저전압 BMS 회로·PCB 설계 진행.</p>
         <div class="panel reveal">
           <div class="k">진행 중</div>
           <div class="big">BWSC 2027 · 전기설계</div>
-          <div class="sub">저전압 BMS 회로 · 배선 설계</div>
+          <div class="sub">저전압 BMS 회로 · PCB 설계</div>
         </div>
       </div>
     </div>
@@ -611,7 +611,7 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="label">기타 경험</span>
-        <h2>프로젝트 밖의 경험</h2>
+        <h2>공연 · 학생 자치</h2>
       </div>
       <div class="grid2">
         <article class="mini">
@@ -634,7 +634,7 @@
       <div>
         <div class="contact-label">CONTACT</div>
         <h2>Contact me.</h2>
-        <p class="contact-copy">프로젝트에 대한 질문이나 제안은 아래 메일로 보내 주세요.</p>
+        <p class="contact-copy">프로젝트 관련 질문 · 협업 및 제안</p>
         <a class="mail" href="mailto:ljy3000@snu.ac.kr">ljy3000@snu.ac.kr ↗</a>
       </div>
       <div class="small">임지윤 · JIYUN LIM<br>회로 · 하드웨어 · 소프트웨어</div>
