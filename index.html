@@ -73,7 +73,11 @@
   .hero .tag{font-family:var(--font-mono); font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line-strong); border-radius:6px; padding:6px 12px}
   h1.name{font-size:clamp(2.6rem,6.5vw,4.4rem); line-height:1; margin:0; font-weight:800; letter-spacing:-.035em}
   h1.name .en{display:block; font-family:var(--font-mono); font-weight:500; font-size:clamp(.75rem,1.5vw,.95rem); letter-spacing:.24em; text-transform:uppercase; color:var(--accent-ink); margin-top:16px}
-  .thesis{font-size:clamp(1.2rem,2.4vw,1.55rem); font-weight:700; line-height:1.35; letter-spacing:-.02em; margin:28px 0 0; max-width:46ch}
+  .education{margin:22px 0 0; padding:0; list-style:none; display:grid; gap:3px; color:var(--muted); font-size:.92rem; line-height:1.55}
+  .education li{display:flex; align-items:baseline; gap:9px}
+  .education li::before{content:""; flex:0 0 auto; width:4px; height:4px; border-radius:50%; background:var(--accent); transform:translateY(-2px)}
+  .education .school{margin-top:5px; color:var(--faint)}
+  .thesis{font-size:clamp(1.2rem,2.4vw,1.55rem); font-weight:700; line-height:1.35; letter-spacing:-.02em; margin:24px 0 0; max-width:46ch}
   .lede{color:var(--muted); max-width:56ch; margin:16px 0 0; font-size:1.02rem}
   .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:26px}
   .btn{font-family:var(--font-mono); font-size:.74rem; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; padding:11px 18px; border-radius:8px; border:1px solid var(--line-strong); color:var(--ink); background:var(--surface-2); transition:.2s}
@@ -242,6 +246,11 @@
         <span class="tag">Python · 컴퓨터비전</span>
       </div>
       <h1 class="name">임지윤<span class="en">Jiyun Lim · Portfolio</span></h1>
+      <ul class="education" aria-label="학력">
+        <li>서울대학교 재료공학부 · 25학번</li>
+        <li>서울대학교 전기정보공학부 · 복수전공</li>
+        <li class="school">서울과학고등학교 · 34기</li>
+      </ul>
       <p class="thesis">물리 실험에서 회로·PCB 설계, 소프트웨어 개발까지</p>
       <p class="lede">실험 설계·데이터 분석, 로봇 하드웨어, 소프트웨어 개발 경험. 현재 서울대 솔라카 전기팀에서 BQ76972 기반 저전압 BMS 회로·PCB 설계 담당.</p>
       <div class="cta">
