@@ -1,0 +1,33 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CPU 시뮬레이션 파형</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#101920;color:white;font:16px Consolas,monospace}main{max-width:1440px;margin:auto}header,footer{display:flex;justify-content:space-between;align-items:center;padding:19px 25px;background:#1a2832;color:#dce9eb;flex-wrap:wrap;gap:10px}header strong{color:#64ebc3}canvas{width:100%;display:block;cursor:crosshair}footer{font:15px Arial,sans-serif}button{background:none;color:white;font:inherit;border:1px solid #667881;padding:5px 14px;cursor:pointer}button:hover{color:#64ebc3}#mount{overflow-x:auto}canvas{min-width:840px}</style>
+<main><header><strong>cpu_TB / UUT</strong><span>Vivado XSim 2023.2　·　trace.vcd</span></header>
+<div id="mount"><canvas width="2200" height="1024" tabindex="0" aria-label="CPU 파형, 좌우 화살표로 시점을 이동합니다"></canvas></div>
+<footer><span>PC, next_PC, num_inst (DEC)　 /　 inst, write_data (HEX)</span><div><button id="hold">Hold</button> <button id="jump">Jump</button> <button id="all">전체</button></div></footer></main>
+<script>
+const data={"clk":[[0,0],[50,1],[100,0],[150,1],[200,0],[250,1],[300,0],[350,1],[400,0],[450,1],[500,0],[550,1],[600,0],[650,1],[700,0],[750,1],[800,0],[850,1],[900,0],[950,1],[1000,0],[1050,1],[1100,0],[1150,1],[1200,0],[1250,1],[1300,0],[1350,1],[1400,0],[1450,1],[1500,0],[1550,1],[1600,0],[1650,1],[1700,0],[1750,1],[1800,0],[1850,1],[1900,0],[1950,1],[2000,0],[2050,1],[2100,0],[2150,1],[2200,0],[2250,1],[2300,0],[2350,1],[2400,0],[2450,1],[2500,0],[2550,1],[2600,0],[2650,1],[2700,0],[2750,1],[2800,0]],"cpu_enable":[[0,0],[200,1],[1012,0],[1200,1]],"PC":[[0,0],[250,1],[350,2],[450,3],[550,4],[650,5],[750,6],[850,7],[950,8],[1250,9],[1350,10],[1450,11],[1550,12],[1650,13],[1750,14],[1850,15],[1950,16],[2050,21],[2150,22],[2250,23],[2350,24],[2450,25],[2550,26],[2650,27],[2750,28]],"inst":[[0,24576],[250,24833],[350,25090],[450,25347],[550,61468],[650,62492],[750,63516],[850,64540],[950,16900],[1250,18428],[1350,63516],[1450,64540],[1550,63168],[1650,61824],[1750,63516],[1850,64540],[1950,36885],[2050,24576],[2150,16384],[2250,64896],[2350,61468],[2450,62492],[2550,63516],[2650,64540],[2750,null]],"is_jmp":[[0,0],[1950,1],[2050,0],[2750,null]],"next_PC":[[0,1],[250,2],[350,3],[450,4],[550,5],[650,6],[750,7],[850,8],[950,9],[1250,10],[1350,11],[1450,12],[1550,13],[1650,14],[1750,15],[1850,16],[1950,21],[2050,22],[2150,23],[2250,24],[2350,25],[2450,26],[2550,27],[2650,28],[2750,0]],"reg_write":[[0,1],[550,0],[950,1],[1350,0],[1550,1],[1750,0],[2050,1],[2350,0],[2750,null]],"write_data":[[0,0],[250,256],[350,512],[450,768],[550,7168],[950,4],[1250,252],[1350,7168],[1550,260],[1650,256],[1750,7168],[1950,5376],[2050,0],[2250,516],[2350,7168],[2750,null]],"num_inst":[[0,0],[250,1],[350,2],[450,3],[550,4],[650,5],[750,6],[850,7],[950,8],[1250,9],[1350,10],[1450,11],[1550,12],[1650,13],[1750,14],[1850,15],[1950,16],[2050,17],[2150,18],[2250,19],[2350,20],[2450,21],[2550,22],[2650,23],[2750,24]]},c=document.querySelector('canvas'),ctx=c.getContext('2d');ctx.scale(2,2)
+let start=1450,end=2450,point=2028;
+function label(k,v){return v==null?'X':['inst','write_data'].includes(k)?v.toString(16).padStart(4,'0').toUpperCase():String(v)}
+function draw(){
+const x=t=>240+(t-start)*840/(end-start);
+function line(x,y,a,b,color,size=1){ctx.strokeStyle=color;ctx.lineWidth=size;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()}
+function text(str,x,y,color,align='left',size=17){ctx.font=size+'px Consolas, monospace';ctx.textAlign=align;ctx.fillStyle=color;ctx.fillText(str,x,y)}
+ctx.fillStyle='#101920';ctx.fillRect(0,0,1100,512);ctx.fillStyle='#17232b';ctx.fillRect(0,0,239,512)
+text('Signal',24,32,'#acc0cd');text('Value',216,32,'#acc0cd','right')
+for(let t=Math.ceil(start/100)*100;t<=end;t+=end-start>1200?300:100){if(x(t)>1060)continue;line(x(t),44,x(t),500,'#2a3d49');if(Math.abs(t-point)>80 && x(t)>269)text(t+' ns',x(t),32,'#aec5cf','center',14)}
+Object.entries(data).forEach(([k,events],i)=>{
+let y=75+i*49,col=['PC','next_PC','is_jmp'].includes(k)?'#60e3ac':'#80cfff',bit=['is_jmp','clk','cpu_enable','reg_write'].includes(k);
+line(0,y-25,1100,y-25,'#25343d');text(k,24,y+6,'#e2edef');text(label(k,events.filter(a=>a[0]<=point).at(-1)?.[1]),216,y+6,col,'right')
+events.forEach(([t,v],n)=>{let l=Math.max(240,x(t)),r=Math.min(1080,x(events[n+1]?.[0]??2802));if(l>=r)return
+if(bit){line(l,y+(v?-12:12),r,y+(v?-12:12),col,1.8);if(l>240)line(l,y-12,l,y+12,col,1.8)}
+else {let cap=Math.min((r-l)/2,5);for(let d of [-14,14]){line(l,y,l+cap,y+d,col,1.4);line(l+cap,y+d,r-cap,y+d,col,1.4);line(r-cap,y+d,r,y,col,1.4)}
+let str=label(k,v);if(r-l>str.length*9+6)text(str,(l+r)/2,y+6,col,'center',16)}
+})})
+line(239,0,239,512,'#435764');line(x(point),40,x(point),504,'#ffbe63',1.6)
+text(point+' ns',Math.max(278,Math.min(1054,x(point))),32,'#ffc273','center',16)}
+function set(a,b,t){start=a;end=b;point=t;draw()}
+document.querySelector('#hold').onclick=()=>set(500,1500,1000)
+document.querySelector('#jump').onclick=()=>set(1450,2450,2028)
+document.querySelector('#all').onclick=()=>set(0,2802,1000)
+c.onclick=e=>{let f=(e.offsetX*1100/c.clientWidth-240)/840;point=Math.round(start+Math.max(0,Math.min(1,f))*(end-start));draw()}
+c.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();point=Math.min(end,Math.max(start,point+(e.key==='ArrowLeft'?-50:50)));draw()}}
+draw()</script></html>

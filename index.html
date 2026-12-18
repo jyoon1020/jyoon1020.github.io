@@ -1,664 +1,195 @@
 <!doctype html>
-<!-- 임지윤 포트폴리오 -->
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>임지윤 · Jiyun Lim — 포트폴리오</title>
-</head>
-<body>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>임지윤 | SNU Solar EV 전기팀 · 차량 전장 설계</title>
 <style>
-  :root{
-    --bg:#EDEFF2; --surface:#F7F8FA; --surface-2:#FFFFFF;
-    --ink:#131922; --muted:#55606E; --faint:#8A94A1;
-    --line:#D6DBE2; --line-strong:#C2C9D2;
-    --accent:#0E7C8B; --accent-ink:#0A5D69; --accent-soft:rgba(14,124,139,.10);
-    --on-accent:#ffffff;
-    --shadow:0 1px 2px rgba(19,25,34,.04), 0 8px 30px rgba(19,25,34,.06);
-    --font-sans:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,-apple-system,Segoe UI,sans-serif;
-    --font-mono:ui-monospace,'SF Mono','Cascadia Code','JetBrains Mono',Consolas,monospace;
-    --maxw:1000px;
-  }
-  @media (prefers-color-scheme:dark){
-    :root{
-      --bg:#0B0F16; --surface:#121826; --surface-2:#161E2E;
-      --ink:#E7ECF2; --muted:#93A0B0; --faint:#697788;
-      --line:#232C3B; --line-strong:#2E3A4C;
-      --accent:#38C6D9; --accent-ink:#79DCEB; --accent-soft:rgba(56,198,217,.12);
-      --on-accent:#06222a;
-      --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 34px rgba(0,0,0,.35);
-    }
-  }
-  :root[data-theme="light"]{
-    --bg:#EDEFF2; --surface:#F7F8FA; --surface-2:#FFFFFF;
-    --ink:#131922; --muted:#55606E; --faint:#8A94A1;
-    --line:#D6DBE2; --line-strong:#C2C9D2;
-    --accent:#0E7C8B; --accent-ink:#0A5D69; --accent-soft:rgba(14,124,139,.10);
-    --on-accent:#ffffff; --shadow:0 1px 2px rgba(19,25,34,.04), 0 8px 30px rgba(19,25,34,.06);
-  }
-  :root[data-theme="dark"]{
-    --bg:#0B0F16; --surface:#121826; --surface-2:#161E2E;
-    --ink:#E7ECF2; --muted:#93A0B0; --faint:#697788;
-    --line:#232C3B; --line-strong:#2E3A4C;
-    --accent:#38C6D9; --accent-ink:#79DCEB; --accent-soft:rgba(56,198,217,.12);
-    --on-accent:#06222a; --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 34px rgba(0,0,0,.35);
-  }
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,dl,dd{margin:0}
+:root{--ink:#151a19;--muted:#545e5b;--line:#cdd2cf;--green:#005d48}
+html{scroll-padding-top:25px}
+body{background:#fdfdfb;color:var(--ink);font:16px/1.73 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+main{width:min(1152px,89%);margin:auto}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px;color:var(--green)}
+nav,header,footer{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
+nav{padding:22px 0 17px;border-bottom:1px solid var(--line);font-size:14px}
+nav a:first-child{margin-right:auto;font:600 14px Arial,sans-serif;letter-spacing:0}
+.intro{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;padding:53px 0 56px}
+h1{font-size:clamp(46px,5vw,72px);line-height:1.16;letter-spacing:-.07em}
+h1 span{display:inline-block;font:italic .62em Georgia,serif;letter-spacing:-.045em;margin-left:16px;color:var(--green)}
+.bio{font-size:clamp(16px,1.42vw,19px);line-height:1.7;letter-spacing:-.04em}
+.bio small{display:block;color:var(--muted);margin-top:9px;font-size:14px}
+section{border-top:2px solid var(--ink);padding-bottom:70px}
+header{justify-content:space-between;padding:19px 0 26px;gap:8px}
+h2{font-size:clamp(24px,2.25vw,32px);line-height:1.35;letter-spacing:-.055em}
+header span,figcaption,.note{font-size:14px;color:var(--muted)}
+.three,.two,.four,.pair,.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px}
+.two,.pair,.split{grid-template-columns:repeat(2,minmax(0,1fr))}
+.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.pair{gap:8px}.photo{display:block;overflow:hidden;cursor:zoom-in;background:#f0f1ef}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.three .photo{aspect-ratio:1.32}
 
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body{margin:0}
-  .page{background:var(--bg); color:var(--ink); font-family:var(--font-sans);
-    font-size:17px; line-height:1.65; letter-spacing:-.01em; -webkit-font-smoothing:antialiased; min-height:100vh}
-  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
-  a{color:inherit}
-  ::selection{background:var(--accent-soft)}
-  :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:3px}
-  .label{font-family:var(--font-mono); font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink)}
+.fit img{object-fit:contain;background:white}
+#solar .three img{object-position:50% 48%}
+h3{font-size:21px;line-height:1.45;letter-spacing:-.047em;margin:18px 0 8px}
+article p,.copy p,dd{color:#3c4442;font-size:15.5px;line-height:1.8}
+p+p{margin-top:10px}
 
-  /* nav */
-  nav.bar{position:sticky; top:0; z-index:20; backdrop-filter:saturate(1.4) blur(10px);
-    background:color-mix(in srgb, var(--bg) 82%, transparent); border-bottom:1px solid var(--line)}
-  .bar-in{display:flex; align-items:center; justify-content:space-between; height:56px}
-  .brand{font-weight:800; letter-spacing:-.02em; font-size:1rem; display:flex; align-items:center; gap:9px}
-  .brand .dot{width:8px; height:8px; border-radius:50%; background:var(--accent)}
-  .navlinks{display:flex; gap:22px}
-  .navlinks a{font-family:var(--font-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color .2s}
-  .navlinks a:hover{color:var(--ink)}
-  @media (max-width:620px){.navlinks{display:none}}
+.sub{padding-top:34px;margin-top:36px;border-top:1px solid var(--line)}
+.split{align-items:center;gap:4%}.split .photo{aspect-ratio:1.6}
+.copy h3{font-size:24px;margin:0 0 12px}
+figcaption{margin-top:8px;line-height:1.55}
+.two .photo{aspect-ratio:2.1}.pair .photo,.two .pair .photo{aspect-ratio:1.36}
+.four .photo{aspect-ratio:1.35}
 
-  /* hero */
-  .hero{padding:72px 0 48px}
-  .hero .tags{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px}
-  .hero .tag{font-family:var(--font-mono); font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line-strong); border-radius:6px; padding:6px 12px}
-  h1.name{font-size:clamp(2.6rem,6.5vw,4.4rem); line-height:1; margin:0; font-weight:800; letter-spacing:-.035em}
-  h1.name .en{display:block; font-family:var(--font-mono); font-weight:500; font-size:clamp(.75rem,1.5vw,.95rem); letter-spacing:.24em; text-transform:uppercase; color:var(--accent-ink); margin-top:16px}
-  .education{margin:22px 0 0; padding:0; list-style:none; display:grid; gap:3px; color:var(--muted); font-size:.92rem; line-height:1.55}
-  .education li{display:flex; align-items:baseline; gap:9px}
-  .education li::before{content:""; flex:0 0 auto; width:4px; height:4px; border-radius:50%; background:var(--accent); transform:translateY(-2px)}
-  .education .school{margin-top:5px; color:var(--faint)}
-  .thesis{font-size:clamp(1.2rem,2.4vw,1.55rem); font-weight:700; line-height:1.35; letter-spacing:-.02em; margin:24px 0 0; max-width:46ch}
-  .lede{color:var(--muted); max-width:56ch; margin:16px 0 0; font-size:1.02rem}
-  .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:26px}
-  .btn{font-family:var(--font-mono); font-size:.74rem; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; padding:11px 18px; border-radius:8px; border:1px solid var(--line-strong); color:var(--ink); background:var(--surface-2); transition:.2s}
-  .btn:hover{border-color:var(--accent); color:var(--accent-ink)}
-  .btn.primary{background:var(--accent); color:var(--on-accent); border-color:var(--accent)}
-  .btn.primary:hover{filter:brightness(1.06); color:var(--on-accent)}
 
-  section{padding:56px 0; border-top:1px solid var(--line)}
-  .sec-head{margin-bottom:28px}
-  .sec-head .label{display:block; margin-bottom:10px}
-  .sec-head h2{font-size:clamp(1.35rem,3vw,1.9rem); margin:0; font-weight:800; letter-spacing:-.03em}
+dl>div{display:grid;grid-template-columns:22% 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}dt{font-weight:bold}
+footer{justify-content:space-between;padding:22px 0 48px;border-top:2px solid;font-size:14px}
+footer a:first-child{font-size:clamp(20px,2.6vw,32px);font-weight:600;letter-spacing:-.04em}
+@media(max-width:900px){main{width:92%}.intro{grid-template-columns:2fr 3fr}.three{gap:24px 16px}.four{grid-template-columns:repeat(2,1fr)}h3{font-size:19px}h1 span{display:block;margin:6px 0 0}.two .photo{aspect-ratio:1.6}}
+@media(max-width:720px){main{width:89%}nav{gap:13px;font-size:13px;padding:17px 0}nav a:first-child{font-size:12px}.intro,.split,.two,.three{grid-template-columns:1fr}.intro{padding:36px 0;gap:20px}h1 span{display:inline-block;margin:0 0 0 12px}.bio small,header span,figcaption{font-size:13px}section{padding-bottom:46px}header{padding:16px 0 20px;display:grid;gap:5px}.three,.two{gap:36px}.split{gap:20px}.sub{margin-top:28px;padding-top:28px}.four{gap:18px 10px}.copy h3,h3{font-size:20px}dl>div{grid-template-columns:1fr;gap:3px}.three .photo{aspect-ratio:1.65}footer{gap:10px}}
+@media print{nav{display:none}main{width:100%}.intro{padding:25px 0}article,figure,.split,dl>div{break-inside:avoid}header,h3{break-after:avoid}section{padding-bottom:26px}}
 
-  /* axes */
-  .axes{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
-  @media (max-width:760px){.axes{grid-template-columns:1fr}}
-  .axis{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:24px}
-  .axis .k{font-family:var(--font-mono); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink)}
-  .axis h3{margin:9px 0 16px; font-size:1.15rem; font-weight:800; letter-spacing:-.02em}
-  .axis-meta{margin:0}
-  .axis-meta > div{display:grid; grid-template-columns:46px minmax(0,1fr); gap:10px; padding:10px 0; border-top:1px dashed var(--line-strong)}
-  .axis-meta > div:last-child{padding-bottom:0}
-  .axis-meta dt{font-family:var(--font-mono); font-size:.7rem; letter-spacing:.06em; color:var(--faint)}
-  .axis-meta dd{margin:0; color:var(--muted); font-size:.9rem; line-height:1.55}
-
-  /* projects */
-  .work{display:flex; flex-direction:column; gap:16px}
-  .primary-work{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch}
-  .card{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:28px; transition:border-color .25s, box-shadow .25s}
-  .card:hover{border-color:var(--line-strong); box-shadow:var(--shadow)}
-  .card.feature{background:var(--surface-2); border-color:var(--line-strong)}
-  .primary-work .card.feature{grid-column:1/-1}
-  .primary-work .card:not(.feature){padding:22px}
-  .primary-work .card:not(.feature) h3{font-size:1.18rem}
-  .primary-work .card:not(.feature) .project-media{margin-top:16px}
-  .primary-work .card:not(.feature) .lead{font-size:.92rem; line-height:1.6}
-  .primary-work .card:not(.feature) .did{margin-top:14px}
-  .primary-work .card:not(.feature) .did li{grid-template-columns:1fr; gap:3px; padding:10px 0; font-size:.88rem}
-  .primary-work .card:not(.feature) .chips{margin-top:14px}
-  .primary-work .card:not(.feature) .meta{margin-top:14px; padding-top:12px}
-  @media (max-width:940px){.primary-work{grid-template-columns:1fr 1fr}}
-  @media (max-width:680px){.primary-work{grid-template-columns:1fr}}
-  .card .top{display:flex; justify-content:space-between; gap:14px; align-items:baseline; flex-wrap:wrap}
-  .card .cat{font-family:var(--font-mono); font-size:.79rem; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-ink)}
-  .card .yr{font-family:var(--font-mono); font-size:.79rem; letter-spacing:.04em; color:var(--faint)}
-  .card h3{margin:11px 0 0; font-size:clamp(1.25rem,2.3vw,1.55rem); font-weight:800; letter-spacing:-.025em; line-height:1.18}
-  .card .lead{margin:11px 0 0; color:var(--ink); font-size:1.01rem; max-width:64ch; opacity:.92}
-  .project-media{margin:20px 0 0; overflow:hidden; border:1px solid var(--line); border-radius:9px; background:var(--surface)}
-  .project-media a{display:block; aspect-ratio:16/9; overflow:hidden; background:#08111E}
-  .project-media img{display:block; width:100%; height:100%; object-fit:cover}
-  .project-media figcaption,.media-card figcaption,.mini-media figcaption{
-    padding:8px 11px; border-top:1px solid var(--line); color:var(--faint);
-    font-family:var(--font-mono); font-size:.7rem; line-height:1.45; letter-spacing:.01em}
-  .media-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px}
-  .media-card{margin:0; overflow:hidden; border:1px solid var(--line); border-radius:9px; background:var(--surface)}
-  .media-card a{display:block; aspect-ratio:16/10; overflow:hidden; background:#fff}
-  .media-card img{display:block; width:100%; height:100%; object-fit:contain}
-  @media (max-width:540px){.media-grid{grid-template-columns:1fr}}
-  .card .did{margin:18px 0 0; padding:0; list-style:none; border-top:1px dashed var(--line-strong)}
-  .card .did li{display:grid; grid-template-columns:minmax(140px,190px) minmax(0,1fr); gap:14px; padding:12px 0; border-bottom:1px dashed var(--line-strong); color:var(--muted); font-size:.96rem}
-  .card .did li b{color:var(--ink); font-weight:700}
-  .card .did li span{min-width:0}
-  @media (max-width:620px){.card .did li{grid-template-columns:1fr; gap:3px}}
-  .studies{margin:14px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:7px}
-  @media (max-width:620px){.studies{grid-template-columns:1fr}}
-  .studies span{font-size:.96rem; color:var(--muted); padding-left:18px; position:relative}
-  .studies span::before{content:"—"; position:absolute; left:0; color:var(--accent)}
-  .chips{display:flex; flex-wrap:wrap; gap:0 4px; margin-top:18px}
-  .chip{font-family:var(--font-mono); font-size:.8rem; letter-spacing:.01em; color:var(--muted)}
-  .chip:not(:last-child)::after{content:"·"; margin-left:6px; color:var(--faint)}
-  .meta{margin-top:18px; padding-top:16px; border-top:1px dashed var(--line-strong); display:flex; flex-wrap:wrap; gap:8px 22px}
-  .meta .m{font-family:var(--font-mono); font-size:.79rem; letter-spacing:.01em; color:var(--muted)}
-  .meta .m span{color:var(--faint); text-transform:uppercase; letter-spacing:.1em; margin-right:7px}
-  .note{margin-top:16px; font-size:.86rem; color:var(--faint); font-style:italic}
-
-  /* secondary grid */
-  .subhead{margin:40px 0 18px; display:flex; align-items:baseline; gap:12px}
-  .subhead h3{font-size:1.1rem; font-weight:800; letter-spacing:-.02em; margin:0}
-  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
-  .grid2.mt{margin-top:14px}
-  @media (max-width:680px){.grid2{grid-template-columns:1fr}}
-  .mini{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:22px; transition:border-color .25s}
-  .mini:hover{border-color:var(--line-strong)}
-  .mini .cat{font-family:var(--font-mono); font-size:.74rem; letter-spacing:.05em; text-transform:uppercase; color:var(--accent-ink)}
-  .mini h4{margin:9px 0 0; font-size:1.05rem; font-weight:800; letter-spacing:-.02em}
-  .mini-media{margin:14px 0 0; overflow:hidden; border:1px solid var(--line); border-radius:8px; background:var(--surface-2)}
-  .mini-media a{display:block; aspect-ratio:16/9; overflow:hidden; background:#fff}
-  .mini-media img{display:block; width:100%; height:100%; object-fit:cover}
-  .mini-media.contain img{object-fit:contain}
-  .mini-media.duo .mini-gallery{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line)}
-  .mini-media.duo a{aspect-ratio:4/3}
-  .mini-media.duo img{object-fit:contain; background:#fff}
-  @media (max-width:430px){.mini-media.duo .mini-gallery{grid-template-columns:1fr}.mini-media.duo a{aspect-ratio:16/10}}
-  .project-points{margin:14px 0 0; padding:0; list-style:none}
-  .project-points li{display:grid; grid-template-columns:82px minmax(0,1fr); gap:12px; padding:10px 0; border-top:1px dashed var(--line-strong)}
-  .project-points b{color:var(--ink); font-size:.9rem}
-  .project-points span{color:var(--muted); font-size:.9rem; line-height:1.55}
-  .skill-points li{grid-template-columns:64px minmax(0,1fr)}
-  @media (max-width:430px){.project-points li{grid-template-columns:1fr; gap:3px}}
-  .mini .chips{margin-top:12px}
-  .mini .role{margin-top:13px; padding-top:12px; border-top:1px dashed var(--line-strong); font-family:var(--font-mono); font-size:.76rem; letter-spacing:.01em; color:var(--muted)}
-  .mini .role span{color:var(--faint); text-transform:uppercase; letter-spacing:.1em; margin-right:7px}
-
-  /* skills */
-  .skills{display:grid; grid-template-columns:1fr 1fr; gap:14px}
-  @media (max-width:680px){.skills{grid-template-columns:1fr}}
-  .tier{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:24px}
-  .tier .tk{font-family:var(--font-mono); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink)}
-  .tier .items{display:flex; flex-wrap:wrap; gap:8px; margin-top:13px}
-  .tier .sk{font-family:var(--font-mono); font-size:.8rem; font-weight:600; color:var(--ink); background:var(--accent-soft); border:1px solid var(--line-strong); border-radius:7px; padding:6px 11px}
-  .skill-note{margin:18px 0 0; color:var(--muted); font-size:.98rem; max-width:66ch; line-height:1.7}
-  .skill-note b{color:var(--ink)}
-  .langs{margin:16px 0 0; font-family:var(--font-mono); font-size:.8rem; color:var(--muted)}
-  .langs .lk{color:var(--faint); text-transform:uppercase; letter-spacing:.1em; margin-right:10px}
-
-  /* interests */
-  .interest-card{display:grid; grid-template-columns:.9fr 1.1fr; gap:30px; align-items:start; padding:26px; background:var(--surface); border:1px solid var(--line); border-radius:10px}
-  .interest-card > p{margin:0; color:var(--muted); font-size:1rem; line-height:1.7}
-  .interest-card > p b{color:var(--ink)}
-  .interest-card .project-points{margin:0}
-  @media (max-width:760px){.interest-card{grid-template-columns:1fr; gap:18px}}
-
-  /* now */
-  .now{display:grid; grid-template-columns:1.1fr 1fr; gap:26px; align-items:center}
-  @media (max-width:760px){.now{grid-template-columns:1fr}}
-  .now p{margin:0; color:var(--muted); font-size:1.03rem; line-height:1.7}
-  .now p b{color:var(--ink)}
-  .now .panel{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:26px}
-  .now .panel .k{font-family:var(--font-mono); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink)}
-  .now .panel .big{font-size:1.4rem; font-weight:800; letter-spacing:-.02em; margin:9px 0 4px}
-  .now .panel .sub{color:var(--muted); font-size:.94rem}
-
-  footer{border-top:1px solid var(--line); padding:52px 0 66px}
-  .foot{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap}
-  .foot .contact-label{font-family:var(--font-mono); font-size:.72rem; letter-spacing:.14em; color:var(--accent-ink); margin-bottom:10px}
-  .foot h2{font-size:clamp(1.8rem,4vw,2.6rem); margin:0; font-weight:800; letter-spacing:-.04em}
-  .foot .contact-copy{margin:10px 0 14px; color:var(--muted); font-size:.96rem; line-height:1.65}
-  .foot a.mail{font-family:var(--font-mono); font-size:.9rem; color:var(--accent-ink); text-decoration:none; border-bottom:1px solid var(--accent-soft)}
-  .foot .small{font-family:var(--font-mono); font-size:.68rem; letter-spacing:.06em; color:var(--faint); text-align:right}
-
-  .reveal{opacity:0; transform:translateY(12px)}
-  .reveal.in{opacity:1; transform:none; transition:opacity .55s ease, transform .55s ease}
-  @media (prefers-reduced-motion:reduce){.reveal{opacity:1; transform:none}}
-</style>
-
-<div class="page">
-  <nav class="bar">
-    <div class="wrap bar-in">
-      <div class="brand"><span class="dot"></span>임지윤</div>
-      <div class="navlinks">
-        <a href="#about">소개</a>
-        <a href="#work">프로젝트</a>
-        <a href="#skills">기술</a>
-        <a href="#interests">관심</a>
-        <a href="#now">현재</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <header class="hero">
-    <div class="wrap">
-      <div class="tags">
-        <span class="tag">회로 · PCB 설계</span>
-        <span class="tag">로봇 하드웨어</span>
-        <span class="tag">Python · 컴퓨터비전</span>
-      </div>
-      <h1 class="name">임지윤<span class="en">Jiyun Lim · Portfolio</span></h1>
-      <ul class="education" aria-label="학력">
-        <li>서울대학교 재료공학부 · 25학번</li>
-        <li>서울대학교 전기정보공학부 · 복수전공</li>
-        <li class="school">서울과학고등학교 · 34기</li>
-      </ul>
-      <p class="thesis">물리 실험에서 회로·PCB 설계, 소프트웨어 개발까지</p>
-      <p class="lede">실험 설계·데이터 분석, 로봇 하드웨어, 소프트웨어 개발 경험. 현재 서울대 솔라카 전기팀에서 BQ76972 기반 저전압 BMS 회로·PCB 설계 담당.</p>
-      <div class="cta">
-        <a class="btn primary" href="#work">프로젝트 보기</a>
-        <a class="btn" href="#contact">Contact</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- ABOUT / axes -->
-  <section id="about">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">경험 분야</span>
-        <h2>연구 · 하드웨어 · 소프트웨어</h2>
-      </div>
-      <div class="axes">
-        <article class="axis reveal">
-          <div class="k">연구</div>
-          <h3>연구 경험 6건</h3>
-          <dl class="axis-meta">
-            <div><dt>분야</dt><dd>실험 물리 · 물리 신경망 · 물류 최적화</dd></div>
-            <div><dt>구성</dt><dd>실험 물리 4건 · 창의융합 1건 · 정보과학 1건</dd></div>
-          </dl>
-        </article>
-        <article class="axis reveal">
-          <div class="k">하드웨어</div>
-          <h3>전자 · 하드웨어 설계</h3>
-          <dl class="axis-meta">
-            <div><dt>범위</dt><dd>로봇 구조 · 회로 · 배선 · PCB</dd></div>
-            <div><dt>도구</dt><dd>Fusion360 · Arduino · KiCad · STM32</dd></div>
-          </dl>
-        </article>
-        <article class="axis reveal">
-          <div class="k">소프트웨어</div>
-          <h3>소프트웨어 개발</h3>
-          <dl class="axis-meta">
-            <div><dt>범위</dt><dd>Python 앱 · 게임 · 컴퓨터비전 · 웹 서비스</dd></div>
-            <div><dt>작업</dt><dd>YOLO 로봇 · 아이트래킹 · STT/RAG</dd></div>
-          </dl>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORK -->
-  <section id="work">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">프로젝트</span>
-        <h2>주요 프로젝트</h2>
-      </div>
-
-      <div class="work primary-work">
-        <!-- BWSC solar (current, featured) -->
-        <article class="card feature reveal">
-          <div class="top">
-            <span class="cat">솔라카 전기팀 · BMS/PCB · 진행 중</span>
-            <span class="yr">2026–</span>
-          </div>
-          <h3>BWSC 2027 솔라카 전기설계</h3>
-          <figure class="project-media">
-            <a href="LV BMS.png" target="_blank" rel="noreferrer">
-              <img src="LV BMS.png" alt="KiCad에서 설계 중인 저전압 BMS PCB 배선 화면" width="1918" height="1017" loading="lazy" decoding="async">
-            </a>
-            <figcaption>KiCad · BQ76972 기반 저전압 BMS PCB 설계</figcaption>
-          </figure>
-          <p class="lead">서울대 솔라카 전기팀의 2027 BWSC 출전 차량 전기설계 프로젝트. BQ76972 기반 저전압 BMS 회로·PCB를 중심으로 계기판 펌웨어와 등화 규정 검토에도 참여.</p>
-          <ul class="did">
-            <li><b>저전압 BMS</b><span>KiCad 회로·PCB 설계 · 컨택터 드라이버 · CAN 절연 회로</span></li>
-            <li><b>STM32 펌웨어</b><span>기존 계기판 펌웨어 빌드·보드 업로드 · STM32CubeIDE 및 CAN 통신 구조 파악</span></li>
-            <li><b>등화장치</b><span>UNECE R148/R48 광도 기준 정리 · 자작 라이트 부품 후보 검토</span></li>
-          </ul>
-          <div class="chips"><span class="chip">KiCad</span><span class="chip">BQ76972 BMS</span><span class="chip">STM32 · CubeIDE</span><span class="chip">CAN</span><span class="chip">UNECE R148</span></div>
-          <div class="meta">
-            <span class="m"><span>역할</span>전기팀 · BMS 회로/PCB 설계</span>
-          </div>
-        </article>
-
-        <!-- AI robot -->
-        <article class="card reveal">
-          <div class="top">
-            <span class="cat">자율 수거 로봇 · 하드웨어 · 팀 프로젝트</span>
-            <span class="yr">2026</span>
-          </div>
-          <h3>자율 수거 로봇</h3>
-          <figure class="project-media">
-            <a href="ai 로봇.png" target="_blank" rel="noreferrer">
-              <img src="ai 로봇.png" alt="카메라 영상에서 수거 대상 물체를 인식하는 AI 자율 로봇 실행 화면" width="1466" height="827" loading="lazy" decoding="async">
-            </a>
-            <figcaption>YOLO 비전 · 수거 대상 인식 및 파지 정렬</figcaption>
-          </figure>
-          <p class="lead">카메라 기반 대상 인식·파지와 지정 위치 배출을 수행하는 6륜 로봇. 플랫폼 구성, 기구 동작, 전원·센서·모터 배선 설계 담당.</p>
-          <ul class="did">
-            <li><b>하드웨어 구상</b><span>3분 제한 내 인식·접근·파지·배출을 고려한 플랫폼 및 기구 동작 구성</span></li>
-            <li><b>배선 설계</b><span>전원·센서·모터 연결 관계 정의 및 배선도 작성</span></li>
-          </ul>
-          <div class="chips"><span class="chip">하드웨어 구상</span><span class="chip">배선·회로도</span><span class="chip">6륜 구동</span><span class="chip">YOLO·Jetson</span></div>
-          <div class="meta"><span class="m"><span>역할</span>로봇 선정 · 하드웨어 구조 · 배선 설계</span></div>
-        </article>
-
-        <!-- BlahBlah -->
-        <article class="card reveal">
-          <div class="top">
-            <span class="cat">AI 채팅 서비스 · STT · 3인 팀</span>
-            <span class="yr">2025</span>
-          </div>
-          <h3>BlahBlah: 소규모 스트리머용 AI 채팅</h3>
-          <figure class="project-media">
-            <a href="해커톤 ai채팅서비스.png" target="_blank" rel="noreferrer">
-              <img src="해커톤 ai채팅서비스.png" alt="BlahBlah AI 채팅 서비스의 스트림 연결 및 음성 인식 화면" width="1537" height="728" loading="lazy" decoding="async">
-            </a>
-            <figcaption>BlahBlah · 스트림 연결과 실시간 음성 인식 인터페이스</figcaption>
-          </figure>
-          <p class="lead">스트리머 음성을 인식해 맥락에 맞는 채팅을 생성하는 소규모 방송용 서비스. 3인 팀에서 STT 개선 담당.</p>
-          <ul class="did">
-            <li><b>음성 인식</b><span>방송 음성 STT 결과 검토 · 인식 오류 분석 및 정확도 개선</span></li>
-          </ul>
-          <div class="chips"><span class="chip">STT</span><span class="chip">음성인식</span><span class="chip">RAG</span><span class="chip">웹 서비스</span></div>
-          <div class="meta"><span class="m"><span>역할</span>STT 개선</span></div>
-        </article>
-
-        <!-- Eye-tracking -->
-        <article class="card reveal">
-          <div class="top">
-            <span class="cat">시선 추적 프로그램 · Python · 3인 팀</span>
-            <span class="yr">2024</span>
-          </div>
-          <h3>아이트래킹 기반 학습 도우미</h3>
-          <figure class="project-media">
-            <a href="웹캠기반시선인식ai2.png" target="_blank" rel="noreferrer">
-              <img src="웹캠기반시선인식ai2.png" alt="시선 추적에 따라 읽은 위치를 하이라이트하는 학습 도우미 화면" width="1267" height="702" loading="lazy" decoding="async">
-            </a>
-            <figcaption>읽기 위치 하이라이트 · Bionic Reading</figcaption>
-          </figure>
-          <p class="lead">웹캠 시선 추적으로 읽는 위치를 표시하는 학습 보조 프로그램. ADHD·난독증 및 외국어 학습자의 읽기 지원을 목표로 설계.</p>
-          <ul class="did">
-            <li><b>화면 기능</b><span>텍스트 표시 · 페이지 넘김 · Bionic Reading · 읽은 위치 하이라이트</span></li>
-            <li><b>코드 통합</b><span>3인 팀 코드 통합 · 실행 오류 수정 및 디버깅</span></li>
-          </ul>
-          <div class="chips"><span class="chip">Python</span><span class="chip">GUI</span><span class="chip">Bionic Reading</span><span class="chip">아이트래킹</span></div>
-          <div class="meta"><span class="m"><span>역할</span>기능 구현 · 코드 통합 · 디버깅</span></div>
-        </article>
-
-      </div>
-
-      <div class="subhead"><span class="label">연구 6건</span><h3>연구 프로젝트</h3></div>
-      <div class="work">
-        <!-- Physics studies -->
-        <article class="card reveal">
-          <div class="top">
-            <span class="cat">실험 물리 · 연구 4건</span>
-            <span class="yr">2021–24</span>
-          </div>
-          <h3>진동 · 음향 · 점탄성 · 광학 실험 연구</h3>
-          <div class="media-grid" aria-label="실험 물리 연구 이미지">
-            <figure class="media-card">
-              <a href="1-1과제연구.png" target="_blank" rel="noreferrer">
-                <img src="1-1과제연구.png" alt="막 진동 실험의 주파수별 파워 스펙트럼 그래프" width="301" height="211" loading="lazy" decoding="async">
-              </a>
-              <figcaption>막 진동 · 파워 스펙트럼</figcaption>
-            </figure>
-            <figure class="media-card">
-              <a href="1-2과제연구.png" target="_blank" rel="noreferrer">
-                <img src="1-2과제연구.png" alt="수평 탄성 변화에 따른 다중 진동 파워 스펙트럼 그래프" width="586" height="389" loading="lazy" decoding="async">
-              </a>
-              <figcaption>수평 탄성 · 진동 응답 비교</figcaption>
-            </figure>
-            <figure class="media-card">
-              <a href="2-1과제연구.png" target="_blank" rel="noreferrer">
-                <img src="2-1과제연구.png" alt="점탄성 물질의 흡음성을 측정하는 도르래 및 스피커 실험 장치 도식" width="378" height="394" loading="lazy" decoding="async">
-              </a>
-              <figcaption>점탄성 물질 · 흡음 실험 설계</figcaption>
-            </figure>
-            <figure class="media-card">
-              <a href="졸업연구.png" target="_blank" rel="noreferrer">
-                <img src="졸업연구.png" alt="편광판 회전에 따라 설탕 용액의 측면 색이 달라지는 광학 실험 결과" width="922" height="541" loading="lazy" decoding="async">
-              </a>
-              <figcaption>설탕 용액의 광활성 · 편광에 따른 색 변화</figcaption>
-            </figure>
-          </div>
-          <p class="lead">2021–2024 실험 물리 연구 4건. 실험 장치 구성부터 측정·데이터 분석까지 수행.</p>
-          <div class="studies">
-            <span>막 진동 시 음파의 수평 방향 탄성 의존성</span>
-            <span>고리의 수평 탄성이 막 진동에 미치는 영향</span>
-            <span>점탄성 물질의 흡음성과 성질 변화</span>
-            <span>설탕 용액 광활성 기반 원형 편광의 측면 관찰</span>
-          </div>
-          <div class="chips"><span class="chip">음향</span><span class="chip">점탄성</span><span class="chip">광학 · 편광</span><span class="chip">실험 설계</span></div>
-          <div class="meta"><span class="m"><span>역할</span>실험 설계 · 측정 · 데이터 분석</span></div>
-        </article>
-      </div>
-      <div class="grid2 mt">
-        <article class="mini reveal">
-          <div class="cat">물리 × 딥러닝 · 팀</div>
-          <h4>물리 신경망(PINN) 빔 해석</h4>
-          <figure class="mini-media contain">
-            <a href="2-2창의융합연구.png" target="_blank" rel="noreferrer">
-              <img src="2-2창의융합연구.png" alt="오일러 베르누이 빔 방정식의 전개 과정" width="857" height="376" loading="lazy" decoding="async">
-            </a>
-            <figcaption>오일러–베르누이 빔 방정식</figcaption>
-          </figure>
-          <ul class="project-points">
-            <li><b>주제</b><span>오일러–베르누이 빔 방정식 해석</span></li>
-            <li><b>방법</b><span>물리 법칙을 손실 함수에 반영한 PINN</span></li>
-          </ul>
-          <div class="chips"><span class="chip">PINN</span><span class="chip">TensorFlow</span></div>
-          <div class="role"><span>역할</span>공동연구</div>
-        </article>
-        <article class="mini reveal">
-          <div class="cat">알고리즘 연구 · 4인 팀</div>
-          <h4>클러스터링과 TSP를 이용한 물류 비용 최적화</h4>
-          <figure class="mini-media contain">
-            <a href="RNE.png" target="_blank" rel="noreferrer">
-              <img src="RNE.png" alt="메시지 패싱 기반 물류 거점 클러스터링의 반복 과정 그래프" width="1113" height="552" loading="lazy" decoding="async">
-            </a>
-            <figcaption>Affinity Propagation · 반복별 군집 형성</figcaption>
-          </figure>
-          <ul class="project-points">
-            <li><b>데이터</b><span>실제 물류 지점의 위·경도</span></li>
-            <li><b>방법</b><span>Affinity Propagation · TSP · MST</span></li>
-            <li><b>결과</b><span>기존 방식보다 낮은 경로 비용 확인</span></li>
-          </ul>
-          <div class="chips"><span class="chip">알고리즘</span><span class="chip">TSP</span><span class="chip">클러스터링</span><span class="chip">Message Passing</span></div>
-          <div class="role"><span>역할</span>공동연구 · 정보과학 RnE</div>
-        </article>
-      </div>
-
-      <div class="subhead"><span class="label">기타 프로젝트</span><h3>게임 · 데이터 분석 · 메이킹</h3></div>
-      <div class="grid2">
-        <article class="mini reveal">
-          <div class="cat">Python 게임 · 팀 프로젝트</div>
-          <h4>Python 게임 2종</h4>
-          <figure class="mini-media duo">
-            <div class="mini-gallery">
-              <a href="1-1 게임 만들기.png" target="_blank" rel="noreferrer">
-                <img src="1-1 게임 만들기.png" alt="2인 플레이가 가능한 아케이드 게임 Desertr.io 화면" width="1596" height="936" loading="lazy" decoding="async">
-              </a>
-              <a href="1-2 게임만들기.png" target="_blank" rel="noreferrer">
-                <img src="1-2 게임만들기.png" alt="함정과 장애물을 피해 진행하는 2D 플랫포머 게임 화면" width="1277" height="680" loading="lazy" decoding="async">
-              </a>
-            </div>
-            <figcaption>Desertr.io · 2D 플랫포머</figcaption>
-          </figure>
-          <ul class="project-points">
-            <li><b>게임</b><span>2D 플랫포머 · 아케이드 게임 Desertr.io</span></li>
-            <li><b>팀 구성</b><span>플랫포머 3인 · Desertr.io 2인</span></li>
-          </ul>
-          <div class="chips"><span class="chip">Python</span><span class="chip">pygame</span><span class="chip">OOP</span></div>
-          <div class="role"><span>역할</span>게임 로직 · 스코어보드 · 아이템 판정 · 클래스 설계</div>
-        </article>
-        <article class="mini reveal">
-          <div class="cat">데이터 분석 · 팀 2인</div>
-          <h4>기후변화와 비건의 효과</h4>
-          <figure class="mini-media duo">
-            <div class="mini-gallery">
-              <a href="데이터과학 분석(온실가스관련).png" target="_blank" rel="noreferrer">
-                <img src="데이터과학 분석(온실가스관련).png" alt="비건, 기후변화, 육류, 이산화탄소 검색어의 상관관계 히트맵" width="581" height="487" loading="lazy" decoding="async">
-              </a>
-              <a href="데이터과학 분석(온실가스관련)2.png" target="_blank" rel="noreferrer">
-                <img src="데이터과학 분석(온실가스관련)2.png" alt="2004년부터 2023년까지 기후변화와 식단 관련 검색량 추이 그래프" width="572" height="442" loading="lazy" decoding="async">
-              </a>
-            </div>
-            <figcaption>검색 트렌드 · 상관관계 및 시계열 분석</figcaption>
-          </figure>
-          <ul class="project-points">
-            <li><b>데이터</b><span>기온 · 온실가스 배출량 · 육류 소비량 · 검색 트렌드</span></li>
-            <li><b>분석</b><span>축산업과 비건 식단 관련 지표 비교</span></li>
-          </ul>
-          <div class="chips"><span class="chip">공공데이터</span><span class="chip">데이터 분석</span></div>
-          <div class="role"><span>역할</span>공동 분석</div>
-        </article>
-        <article class="mini reveal">
-          <div class="cat">메이킹 동아리 · 3년 활동</div>
-          <h4>메이킹 동아리 ‘사고뭉치’</h4>
-          <ul class="project-points">
-            <li><b>축구 로봇</b><span>Fusion360 모델링 · 회로 납땜 · Arduino</span></li>
-            <li><b>에어하키</b><span>목재 치수 산정·주문 · 상판 및 카메라 거치대 제작 · 조립과 코드 테스트 지원</span></li>
-            <li><b>과자 뽑기</b><span>바퀴 설치 · 아크릴판 부착 · 조립</span></li>
-            <li><b>기타 제작</b><span>3D펜 입체 구조물</span></li>
-          </ul>
-          <div class="role"><span>역할</span>모델링 · 구조 제작 · 조립</div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">기술</span>
-        <h2>사용한 기술과 도구</h2>
-      </div>
-      <div class="skills">
-        <div class="tier">
-          <div class="tk">소프트웨어</div>
-          <div class="items">
-            <span class="sk">Python</span>
-            <span class="sk">C</span>
-          </div>
-          <ul class="project-points skill-points">
-            <li><b>개발</b><span>Python 게임 · GUI 프로그램</span></li>
-            <li><b>분석</b><span>데이터 분석</span></li>
-            <li><b>협업</b><span>팀 코드 통합 · 디버깅</span></li>
-          </ul>
-        </div>
-        <div class="tier">
-          <div class="tk">전자 · 하드웨어</div>
-          <div class="items">
-            <span class="sk">KiCad</span>
-            <span class="sk">STM32 · CubeIDE</span>
-            <span class="sk">CAN</span>
-            <span class="sk">Fusion360</span>
-          </div>
-          <ul class="project-points skill-points">
-            <li><b>회로</b><span>KiCad 회로 · PCB 설계</span></li>
-            <li><b>펌웨어</b><span>STM32CubeIDE 빌드 · 업로드</span></li>
-            <li><b>기타</b><span>CAN 통신 · Fusion360 모델링</span></li>
-          </ul>
-        </div>
-      </div>
-      <p class="langs"><span class="lk">언어</span>중국어 기초 회화</p>
-      <p class="skill-note"><b>실험·하드웨어·소프트웨어</b>를 연결해 프로젝트에 필요한 작업을 직접 수행</p>
-    </div>
-  </section>
-
-  <!-- INTERESTS -->
-  <section id="interests">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">관심 분야</span>
-        <h2>관심 분야와 방향</h2>
-      </div>
-      <div class="interest-card">
-        <p>현재 관심의 중심은 <b>PCB 설계</b>. BMS 작업을 계기로 부품 선정부터 배치·배선, 보드 검증까지 전체 과정으로 관심 범위를 확장.</p>
-        <ul class="project-points">
-          <li><b>관심</b><span>PCB 설계 · 전원/BMS 회로</span></li>
-          <li><b>확장</b><span>부품 선정 · 배치/배선 · 보드 검증</span></li>
-          <li><b>학습</b><span>새로운 EDA · 시뮬레이션 · 펌웨어 도구</span></li>
-          <li><b>선호</b><span>새로운 기술을 배우며 경험 범위를 넓힐 수 있는 프로젝트</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- NOW -->
-  <section id="now">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">현재</span>
-        <h2>현재 진행 중</h2>
-      </div>
-      <div class="now">
-        <p>서울대 <b>솔라카 전기팀</b> · 2027 BWSC 출전 차량 전기설계. BQ76972 기반 저전압 BMS 회로·PCB 설계 진행.</p>
-        <div class="panel reveal">
-          <div class="k">진행 중</div>
-          <div class="big">BWSC 2027 · 전기설계</div>
-          <div class="sub">저전압 BMS 회로 · PCB 설계</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- OTHER EXPERIENCE -->
-  <section id="other">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">기타 경험</span>
-        <h2>공연 · 학생 자치</h2>
-      </div>
-      <div class="grid2">
-        <article class="mini">
-          <div class="cat">공연</div>
-          <h4>연극</h4>
-          <div class="role"><span>경험</span>배우 2회 · 기획 1회</div>
-        </article>
-        <article class="mini">
-          <div class="cat">학생 자치</div>
-          <h4>공과대학 학생회 교육지원국</h4>
-          <div class="role"><span>담당</span>교육개선협의회 발제문 작성 · 학생 의견 및 근거 자료 정리 · 협의회 참여</div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <footer id="contact">
-    <div class="wrap foot">
-      <div>
-        <div class="contact-label">CONTACT</div>
-        <h2>Contact me.</h2>
-        <p class="contact-copy">프로젝트 관련 질문 · 협업 및 제안</p>
-        <a class="mail" href="mailto:ljy3000@snu.ac.kr">ljy3000@snu.ac.kr ↗</a>
-      </div>
-      <div class="small">임지윤 · JIYUN LIM<br>회로 · 하드웨어 · 소프트웨어</div>
-    </div>
-  </footer>
+#solar .three .photo{aspect-ratio:1.355;width:100%;background:#f0f1f1}
+#solar .three img{object-fit:contain}
+#solar .three article:last-child img{object-fit:cover;object-position:40% 55%}
+#solar{padding-bottom:54px}
+#solar header{align-items:center;padding:24px 0}
+#solar h2{font:700 clamp(32px,3.5vw,48px)/1.1 Arial,sans-serif;letter-spacing:-.048em;color:var(--green)}
+#solar header p{margin-top:8px;font-weight:600;font-size:17px}
+#solar header span{align-self:flex-start;padding-top:5px}
+#solar .three h3{font-size:clamp(19px,1.65vw,22px)}
+#solar .three p{line-height:1.72}
+#solar .three p:first-of-type{color:var(--ink);font-size:16px}
+.integration{border-top:1px solid var(--line);padding-top:26px;margin-top:34px;display:grid;grid-template-columns:calc((100% - 48px)/3) 1fr;gap:24px}
+.integration h3{font-size:22px;margin:0 0 5px}
+.integration span,.role{color:var(--green);font-size:14px;font-weight:600}
+.role{margin-bottom:8px}
+.copy h3{line-height:1.4;letter-spacing:-.05em}
+#lab .two{gap:5%}
+#lab .copy h3{font-size:clamp(18px,1.7vw,22px)}
+#lab,#work{padding-bottom:42px}
+section:not(#solar):not(#lab){border-top:1px solid var(--line)}
+#lab{border-top:2px solid var(--ink)}
+section:not(#solar) h2{font-size:clamp(21px,2vw,26px)}
+#work h2{font-size:21px}
+#work header{padding-bottom:18px}
+.projects{display:grid;grid-template-columns:1.28fr repeat(3,1fr);gap:24px}
+.projects h3{font-size:16px;margin:10px 0 4px}
+.projects article:first-child h3{font-size:18px}
+.projects p{font-size:14px;line-height:1.65}
+.projects .photo{height:clamp(90px,10vw,125px)}
+.projects img{object-fit:contain}
+.projects article:first-child img{object-fit:cover}
+.projects .wave{background:#101920}
+.bio{max-width:31em}
+.intro{padding:42px 0 46px}
+@media(max-width:980px){
+.projects{grid-template-columns:repeat(2,1fr);gap:24px 18px}
+.projects article{display:grid;grid-template-columns:31% 1fr;gap:14px;align-items:start}
+.projects article:first-child{grid-template-columns:36% 1fr}
+.projects h3{margin:0 0 4px}
+.projects .photo{height:auto;aspect-ratio:1.7}
+#solar .three h3,.integration h3{font-size:18px}
+#solar .three p,#solar .three p:first-of-type{font-size:15px}
+}
+@media(max-width:720px){
+nav{gap:10px 14px}nav a:first-child{flex-basis:100%;font-size:14px}
+.intro{padding:29px 0}
+#solar header{padding:18px 0}
+#solar header p{font-size:15px}
+#solar header span{padding:0}
+#solar .three{gap:32px}
+#lab .two{gap:26px}
+#lab header{padding-bottom:20px}
+#solar .three h3{margin-top:14px;font-size:20px}
+.integration{grid-template-columns:1fr;gap:10px}
+.integration>div:first-child{display:flex;align-items:baseline;gap:15px}
+.projects{grid-template-columns:1fr;gap:18px}
+#solar,#lab,#work{padding-bottom:34px}
+}
+</style></head>
+<body><main id="top">
+<nav aria-label="목차"><a href="mailto:ljy3000@snu.ac.kr">ljy3000@snu.ac.kr</a><a href="#solar">SNU Solar EV</a><a href="#lab">학부 연구</a><a href="#work">기타 개발</a><a href="#research">이전 연구</a><a href="#about">소개</a></nav>
+<div class="intro">
+<h1>임지윤<span lang="en">Jiyun Lim</span></h1>
+<div class="bio">서울대 솔라카 전기팀에서 차량 제어기와 배터리 관리 보드, 후방등의 설계와 시험에 참여했습니다. 지금은 이 장치들을 잇는 배선을 설계하고 있습니다.<small>서울대학교 재료공학부 25학번　·　전기정보공학부 복수전공</small></div>
 </div>
+<section id="solar">
+<header>
+<div><h2 lang="en">SNU Solar EV</h2><p>BWSC 2027 출전을 위한 태양광 자동차 전기설계</p></div>
+<span>전기팀　 /　2026 – 현재</span>
+</header>
+<div class="three">
+<article>
+<a href="vcu-design.png" class="photo " target="_blank" rel="noopener" aria-label="KiCad로 렌더링한 차량 제어기 v2 크게 보기"><img src="vcu-design.png" alt="KiCad로 렌더링한 차량 제어기 v2"></a>
+<h3>차량 제어기 (VCU)</h3>
+<p>브레이크와 주행 모드 스위치의 신호를 읽고, 제동등·방향지시등과 경적을 제어하는 보드입니다.</p>
+<p>STM32G474 기반 보드 설계에 참여했습니다. 차량 통신망(CAN)에 연결되는 두 채널에는 절연형 통신 칩을 사용했습니다. PCAN-USB로 두 채널의 송수신을 확인하고 실제 램프를 연결해 점등과 점멸을 시험했습니다.</p>
+</article>
+<article>
+<a href="bms-design.png" class="photo " target="_blank" rel="noopener" aria-label="KiCad로 렌더링한 저전압 BMS v2 기판 크게 보기"><img src="bms-design.png" alt="KiCad로 렌더링한 저전압 BMS v2 기판"></a>
+<h3>저전압 배터리 관리 보드 (BMS)</h3>
+<p>차량 전자장치에 전원을 공급하는 배터리의 셀 4개를 감시합니다. 각 셀의 전압과 이상 상태를 CAN으로 전송합니다.</p>
+<p>배터리 감시·보호 칩 BQ76972를 중심으로 회로와 PCB를 설계했습니다. 셀 시뮬레이터로 전압을 바꿔 가며 과전압·저전압 보호 동작을 시험하고, PC에서 셀별 전압 데이터를 확인했습니다.</p>
+</article>
+<article>
+<a href="rear-light.jpg" class="photo " target="_blank" rel="noopener" aria-label="제동등과 방향지시등 기판을 연결한 점등 시험 크게 보기"><img src="rear-light.jpg" alt="제동등과 방향지시등 기판을 연결한 점등 시험"></a>
+<h3>제동등과 방향지시등</h3>
+<p>적색 제동등과 황색 방향지시등을 하나의 모듈로 설계하고, LED 기판과 구동 회로를 연결해 점등을 확인했습니다.</p>
+<p>Ansys Speos로 렌즈 형상에 따른 빛의 분포를 시뮬레이션하고, 계산한 각도별 광도를 UNECE R148 기준과 비교했습니다.</p>
+</article>
+</div>
+<article class="integration">
+<div><h3>차량 배선과 하네스 설계</h3><span>진행 중</span></div>
+<div>
+<p>모터·통신·조명 등 8개 계통의 전류와 전압 강하, 온도 조건을 비교해 전선을 선정했습니다. KiCad 배선도에는 차량 제어기의 8핀·20핀 커넥터에서 각 장치로 이어지는 전원선과 신호선을 정리했습니다.</p>
+<p>실제 전선 묶음을 구부려 반경을 측정했습니다. 커넥터 바로 뒤에서 선이 휘지 않는 구간까지 고려해, SOLIDWORKS 차량 모델에서 배터리팩·스위치·등화장치로 연결되는 경로와 분기 위치를 잡고 있습니다.</p>
+</div>
+</article></section>
+<section id="lab">
+<header><h2>서울대학교 학부 연구</h2><span>2026</span></header>
+<div class="two">
+<article class="copy">
+<div class="role">하계 학생자율연구　 /　책임개설학생</div>
+<h3>태양광 충전 제어와 배터리 보호</h3>
+<p>배터리 상태에 따라 태양광 충전기(MPPT)의 전력 공급을 제어하는 회로를 연구한 3인 팀에서 대표를 맡았습니다.</p>
 
-<script>
-(function(){
-  var obs = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
-  }, {threshold:0.12});
-  document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
-})();
-</script>
+</article>
+<article class="copy">
+<div class="role">학부생 독립연구　 /　공동연구자</div>
+<h3>축방향 자속 모터용 SiC 인버터</h3>
+<p>태양광 자동차의 축방향 자속 모터를 구동하는 SiC 인버터 개발 과제에 공동연구자로 참여했습니다.</p>
 
-</body>
-</html>
+</article>
+</div></section>
+<section id="work">
+<header><h2>디지털 회로와 소프트웨어</h2><span>2024 – 2026</span></header>
+<div class="projects">
+<article><a href="ai 로봇.png" class="photo fit" target="_blank" rel="noopener"><img src="ai 로봇.png" alt="YOLO로 수거 대상을 찾는 로봇의 카메라 화면" decoding="async"></a><div><h3>자율 수거 로봇</h3><p>6륜 로봇이 물체를 집어 옮기도록 이동 방식과 집게 동작을 구상하고, 전원·센서·모터 배선도를 작성했습니다.</p></div></article>
+<article><a href="cpu-wave.html" class="photo wave" target="_blank" rel="noopener" aria-label="CPU 시뮬레이션 파형 뷰어 열기"><img src="cpu-wave.png" alt="분기 명령에 따라 프로그램 카운터가 16에서 21로 이동하는 시뮬레이션 파형"></a><div><h3>16비트 CPU</h3><p>논리설계실험에서 명령어 5종을 처리하는 CPU를 Verilog로 구현했습니다.</p></div></article>
+<article><a href="해커톤 ai채팅서비스.png" class="photo fit" target="_blank" rel="noopener"><img src="해커톤 ai채팅서비스.png" alt="방송 연결과 실시간 음성 인식 화면" decoding="async"></a><div><h3>방송용 채팅 BlahBlah</h3><p>방송 음성과 변환된 문장을 대조해 음성 인식 오류를 분석했습니다.</p></div></article>
+<article><a href="웹캠기반시선인식ai2.png" class="photo fit" target="_blank" rel="noopener"><img src="웹캠기반시선인식ai2.png" alt="시선을 따라 읽은 위치를 표시하는 화면" decoding="async"></a><div><h3>시선 추적 독서 도우미</h3><p>웹캠으로 읽는 위치를 표시하는 앱의 독서 화면을 구현하고 팀 코드를 통합했습니다.</p></div></article>
+</div></section>
+<section id="research"><header><h2>물리 실험과 계산 연구</h2><span>2021 – 2024</span></header>
+<div class="four"><figure><a href="1-1과제연구.png" class="photo fit" target="_blank" rel="noopener"><img src="1-1과제연구.png" alt="막 진동에 따른 음파의 주파수 분석" decoding="async"></a><figcaption>막 진동에 따른 음파의 주파수 분석</figcaption></figure><figure><a href="1-2과제연구.png" class="photo fit" target="_blank" rel="noopener"><img src="1-2과제연구.png" alt="고리의 수평 탄성과 막의 진동 응답" decoding="async"></a><figcaption>고리의 수평 탄성과 막의 진동 응답</figcaption></figure><figure><a href="2-1과제연구.png" class="photo fit" target="_blank" rel="noopener"><img src="2-1과제연구.png" alt="점탄성 물질의 흡음 실험 장치" decoding="async"></a><figcaption>점탄성 물질의 흡음 실험 장치</figcaption></figure><figure><a href="졸업연구.png" class="photo fit" target="_blank" rel="noopener"><img src="졸업연구.png" alt="설탕 용액의 광활성과 원형 편광" decoding="async"></a><figcaption>설탕 용액의 광활성과 원형 편광</figcaption></figure></div>
+<h3>진동과 흡음, 편광에 관한 네 가지 실험</h3>
+<p>막을 지지하는 고리의 탄성을 바꾸며 진동과 소리의 주파수 분포를 비교했습니다. 이후 점탄성 물질의 흡음 특성을 측정하는 장치를 만들고, 졸업연구에서는 설탕 용액을 통과하는 원형 편광을 옆에서 관찰했습니다.</p>
+<div class="two sub">
+<article><a href="2-2창의융합연구.png" class="photo fit" target="_blank" rel="noopener"><img src="2-2창의융합연구.png" alt="오일러–베르누이 빔 방정식" decoding="async"></a><h3>물리 신경망을 이용한 빔 해석</h3><p>구조물의 휨을 설명하는 오일러–베르누이 방정식을 신경망의 손실 함수에 반영하는 방법을 공동으로 연구했습니다.</p></article>
+<article><a href="RNE.png" class="photo fit" target="_blank" rel="noopener"><img src="RNE.png" alt="물류 거점을 군집으로 나누는 과정" decoding="async"></a><h3>물류 거점 분류와 배송 경로 최적화</h3><p>네 명이 함께 실제 물류 지점의 위도와 경도를 바탕으로 거점을 묶었습니다. 외판원 문제와 최소 신장 트리를 활용해 기존 방식보다 비용이 낮은 경로를 찾았습니다.</p></article>
+</div></section>
+<section><header><h2>게임과 데이터 분석</h2><span>공동 프로젝트</span></header>
+<div class="two">
+<article><div class="pair"><a href="1-1 게임 만들기.png" class="photo fit" target="_blank" rel="noopener"><img src="1-1 게임 만들기.png" alt="Desertr.io 실행 화면" decoding="async"></a><a href="1-2 게임만들기.png" class="photo fit" target="_blank" rel="noopener"><img src="1-2 게임만들기.png" alt="2D 플랫포머 실행 화면" decoding="async"></a></div><h3>Python 게임 두 편</h3><p>아케이드 게임 Desertr.io와 2D 플랫포머를 팀으로 개발했습니다. 게임 로직과 클래스 구조를 설계하고 점수판과 아이템 판정을 구현했습니다.</p></article>
+<article><div class="pair"><a href="데이터과학 분석(온실가스관련).png" class="photo fit" target="_blank" rel="noopener"><img src="데이터과학 분석(온실가스관련).png" alt="기후변화 관련 검색어 추이" decoding="async"></a><a href="데이터과학 분석(온실가스관련)2.png" class="photo fit" target="_blank" rel="noopener"><img src="데이터과학 분석(온실가스관련)2.png" alt="연도별 지표 비교" decoding="async"></a></div><h3>기후변화와 식생활 지표 분석</h3><p>기온, 온실가스 배출량, 육류 소비량의 연도별 변화를 조사했습니다. 두 명이 함께 이 자료를 비건 식단과 기후변화 관련 검색 추이와 비교하고 지표 간의 상관관계를 분석했습니다.</p></article>
+</div></section>
+<section id="about"><header><h2>소개와 활동</h2><span>임지윤　 /　Jiyun Lim</span></header>
+<dl>
+<div><dt>학력</dt><dd>서울대학교 재료공학부 25학번, 전기정보공학부 복수전공<br>서울과학고등학교 34기</dd></div>
+<div><dt>회로와 기구 설계</dt><dd>KiCad, SOLIDWORKS, Fusion 360, Ansys Speos</dd></div>
+<div><dt>개발과 계측</dt><dd>Python, Verilog, STM32CubeIDE, Vivado, PCAN-USB</dd></div>
+<div><dt>메이킹 동아리 사고뭉치</dt><dd>3년간 활동하며 축구 로봇을 모델링하고 회로를 납땜했습니다. 에어하키 테이블의 상판과 카메라 거치대를 제작하고 과자 뽑기 기계를 조립했습니다.</dd></div>
+<div><dt>공과대학 학생회</dt><dd>교육지원국에서 학생 의견과 근거 자료를 모아 교육개선협의회 발제문을 작성하고 회의에 참여했습니다.</dd></div>
+<div><dt>연극</dt><dd>배우로 두 차례, 기획으로 한 차례 참여했습니다.</dd></div>
+<div><dt>외국어</dt><dd>중국어 기초 회화</dd></div>
+</dl></section>
+<footer id="contact"><a href="mailto:ljy3000@snu.ac.kr">ljy3000@snu.ac.kr ↗</a><a href="#top">맨 위로 ↑</a></footer></main></body></html>
